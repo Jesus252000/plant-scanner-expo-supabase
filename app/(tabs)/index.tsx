@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Text } from 'react-native';
-import Login from '../Login'; // Buscamos el archivo Login.js que creamos en la raíz
+import { StyleSheet, View } from 'react-native';
+import Login from '../Login';
+import Scanner from '../Scanner';
 
 export default function HomeScreen() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+ const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   return (
     <View style={styles.container}>
       {isAuthenticated ? (
-        <View style={styles.homeContainer}>
-          <Text style={styles.welcomeText}>¡Bienvenido a la pantalla del Escáner! 🎉</Text>
-        </View>
+        <Scanner onLogout={() => setIsAuthenticated(false)} />
       ) : (
         <Login onLoginSuccess={() => setIsAuthenticated(true)} />
       )}
@@ -19,7 +18,5 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#121212' },
-  homeContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  welcomeText: { color: '#fff', fontSize: 20, fontWeight: 'bold' }
+  container: { flex: 1, backgroundColor: '#121212' }
 });
